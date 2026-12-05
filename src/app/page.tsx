@@ -6,7 +6,7 @@ import HoverIndicator from "./components/HoverIndicator";
 import LocalTime from "./components/LocalTime";
 import VisitorCount from "./components/VisitorCount";
 import ProfileCard from "./components/ProfileCard";
-import ProjectPhoto from "./components/ProjectPhoto";
+import ProjectPhoto, { type Photo } from "./components/ProjectPhoto";
 import ThemeToggle from "./components/ThemeToggle";
 
 const experience = [
@@ -72,18 +72,31 @@ function PlatformIcons() {
   );
 }
 
-const partners = [
-  { name: "Voodoo", src: "/images/projects/partners/voodoo.png" },
-  { name: "Gradium", src: "/images/projects/partners/gradium.png" },
-  { name: "Cognition", src: "/images/projects/partners/cognition.png" },
-];
+type Badge = { name: string; src: string };
 
-function PartnerLogos() {
+const partner = (name: string, file: string): Badge => ({ name, src: `/images/projects/partners/${file}` });
+
+function PartnerLogos({ list }: { list: Badge[] }) {
   return (
-    <span className="platform-icons partner-logos" aria-label={partners.map((p) => p.name).join(", ")}>
-      {partners.map((p) => (
+    <span className="platform-icons partner-logos" aria-label={list.map((p) => p.name).join(", ")}>
+      {list.map((p) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={p.name} src={p.src} alt="" title={p.name} width={14} height={14} loading="lazy" decoding="async" />
+      ))}
+    </span>
+  );
+}
+
+// les gens connus qui ont reposté : petit logo x puis leurs avatars qui se chevauchent
+function Reposts({ list }: { list: Badge[] }) {
+  return (
+    <span className="reposts" aria-label={`reposted by ${list.map((p) => p.name).join(" and ")}`}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+      </svg>
+      {list.map((p) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={p.name} src={p.src} alt="" title={`reposted by ${p.name}`} width={16} height={16} loading="lazy" decoding="async" />
       ))}
     </span>
   );
@@ -95,11 +108,23 @@ type Project = {
   logo?: string;
   href?: string;
   platforms?: boolean;
-  partners?: boolean;
+  partners?: Badge[];
+  reposts?: Badge[];
   extra?: { label: string; href: string };
   detail?: string;
-  photo?: { thumb: string; full: string; size: [number, number]; alt: string; caption: string; tilt?: number };
+  photos?: Photo[];
 };
+
+function ProjectTitle({ p }: { p: Project }) {
+  return (
+    <span className="project-title">
+      <DecryptText text={p.title} trigger="hover" hoverParent="li" />
+      {p.platforms ? <PlatformIcons /> : null}
+      {p.partners ? <PartnerLogos list={p.partners} /> : null}
+      {p.reposts ? <Reposts list={p.reposts} /> : null}
+    </span>
+  );
+}
 
 
 function ProjectLogo({ src }: { src?: string }) {
@@ -110,18 +135,80 @@ function ProjectLogo({ src }: { src?: string }) {
 
 const projects: Project[] = [
   {
+    title: "Husky",
+    logo: "/images/projects/husky.png",
+    desc: "The first dog-as-a-service: AI huskies hunt down copies of your product. Top 40 of 200 at the Arctic Express Hackathon, qualified for the train to Lapland.",
+    href: "https://www.husky-ai.xyz/",
+    extra: { label: "video", href: "https://youtu.be/4Mrkoun4QFA" },
+    partners: [
+      partner("Keenable", "keenable.png"),
+      partner("CREEM", "creem.png"),
+      partner("Boat", "boat.png"),
+      partner("Anthropic", "anthropic.png"),
+    ],
+    photos: [
+      {
+        thumb: "/images/projects/husky-stage-thumb.webp",
+        full: "/images/projects/husky-stage.webp",
+        size: [1600, 1066],
+        alt: "Our team pitching Husky on stage at the Arctic Express Hackathon",
+        caption: "pitching husky · arctic express hackathon 2026",
+        tilt: 3,
+      },
+      {
+        thumb: "/images/projects/husky-hack-thumb.webp",
+        full: "/images/projects/husky-hack.webp",
+        size: [1204, 1500],
+        alt: "Mathieu building Husky on his laptop during the Arctic Express Hackathon in Finland",
+        caption: "building husky · finland 2026",
+        tilt: -6,
+      },
+    ],
+  },
+  {
+    title: "Civilization",
+    logo: "/images/projects/civ.svg",
+    desc: "France, then all of Europe, as a Civilization-style strategy map built from open data with Claude. 80k+ views on X, reposted by Andrej Karpathy and Julien Chaumond.",
+    href: "/europeciv/",
+    extra: { label: "france", href: "/franceciv/" },
+    reposts: [
+      { name: "Andrej Karpathy", src: "/images/projects/reposts/karpathy.webp" },
+      { name: "Julien Chaumond", src: "/images/projects/reposts/julien-chaumond.webp" },
+    ],
+    photos: [
+      {
+        thumb: "/images/projects/civ-europe-thumb.webp",
+        full: "/images/projects/civ-europe.webp",
+        size: [1200, 691],
+        alt: "Hex map of Europe with city banners, in the style of a strategy game",
+        caption: "europe edition · eurostat & copernicus",
+        tilt: -2.5,
+      },
+      {
+        thumb: "/images/projects/civ-france-thumb.webp",
+        full: "/images/projects/civ-france.webp",
+        size: [1200, 630],
+        alt: "Hex map of mainland France with city banners, in the style of a strategy game",
+        caption: "france edition · insee, ign, météo-france",
+        tilt: 5,
+      },
+    ],
+  },
+  {
     title: "Didjey",
     logo: "/images/projects/deepmind.png",
     desc: "Rhythm game for mobile and desktop, built around dopamine loops. Finalist at the {Tech: Europe} AI Gaming Hack, Google DeepMind x Voodoo.",
-    partners: true,
-    photo: {
-      thumb: "/images/projects/didjey-hack-thumb.webp",
-      full: "/images/projects/didjey-hack.webp",
-      size: [1536, 1023],
-      alt: "Mathieu coding Didjey during the {Tech: Europe} AI Gaming Hack in Paris",
-      caption: "finalist · google deepmind x voodoo hack 2026",
-      tilt: 2.5,
-    },
+    partners: [partner("Voodoo", "voodoo.png"), partner("Gradium", "gradium.png"), partner("Cognition", "cognition.png")],
+    photos: [
+      {
+        thumb: "/images/projects/didjey-hack-thumb.webp",
+        full: "/images/projects/didjey-hack.webp",
+        size: [1536, 1023],
+        alt: "Mathieu coding Didjey during the {Tech: Europe} AI Gaming Hack in Paris",
+        caption: "finalist · google deepmind x voodoo hack 2026",
+        tilt: 2.5,
+      },
+    ],
   },
   {
     title: "Impostral",
@@ -129,14 +216,16 @@ const projects: Project[] = [
     desc: "Mistral agents infiltrating a real-time social deduction game. 1st in our track, finalist at the Mistral AI Hackathon.",
     href: "https://github.com/MistralGagnant/impostralv2",
     extra: { label: "demo", href: "https://youtu.be/wsBaHW688Lc" },
-    photo: {
-      thumb: "/images/projects/impostral-win-thumb.webp",
-      full: "/images/projects/impostral-win.webp",
-      size: [1600, 960],
-      alt: "The Impostral team holding the Mistral trophies after winning our track at the Mistral AI Hackathon in Paris",
-      caption: "track winner · mistral ai hackathon 2026",
-      tilt: -3,
-    },
+    photos: [
+      {
+        thumb: "/images/projects/impostral-win-thumb.webp",
+        full: "/images/projects/impostral-win.webp",
+        size: [1600, 960],
+        alt: "The Impostral team holding the Mistral trophies after winning our track at the Mistral AI Hackathon in Paris",
+        caption: "track winner · mistral ai hackathon 2026",
+        tilt: -3,
+      },
+    ],
   },
   {
     title: "AI content creation",
@@ -150,14 +239,16 @@ const projects: Project[] = [
     desc: "Gesture recognition and an embedded LLM running on a humanoid robot at NTNU.",
     href: "https://youtu.be/QZ8oGMaRq6M",
     extra: { label: "video", href: "https://youtu.be/QZ8oGMaRq6M" },
-    photo: {
-      thumb: "/images/projects/nao-thumb.webp",
-      full: "/images/projects/nao.webp",
-      size: [1600, 1066],
-      alt: "Mathieu holding the NAO humanoid robot at NTNU",
-      caption: "with nao · ntnu, norway 2025",
-      tilt: 2.5,
-    },
+    photos: [
+      {
+        thumb: "/images/projects/nao-thumb.webp",
+        full: "/images/projects/nao.webp",
+        size: [1600, 1066],
+        alt: "Mathieu holding the NAO humanoid robot at NTNU",
+        caption: "with nao · ntnu, norway 2025",
+        tilt: 2.5,
+      },
+    ],
   },
   {
     title: "HCI International 2026 paper",
@@ -230,7 +321,7 @@ export default function Home() {
                 <a className="project-row" href={p.href} target="_blank" rel="noreferrer">
                   <ProjectLogo src={p.logo} />
                   <span className="project-copy">
-                    <span className="project-title"><DecryptText text={p.title} trigger="hover" hoverParent="li" /></span>
+                    <ProjectTitle p={p} />
                     <span className="project-desc">{p.desc}</span>
                   </span>
                   {p.detail ? <span className="project-detail">{p.detail}</span> : null}
@@ -239,18 +330,14 @@ export default function Home() {
                 <span className="project-row">
                   <ProjectLogo src={p.logo} />
                   <span className="project-copy">
-                    <span className="project-title">
-                      <DecryptText text={p.title} trigger="hover" hoverParent="li" />
-                      {p.platforms ? <PlatformIcons /> : null}
-                      {p.partners ? <PartnerLogos /> : null}
-                    </span>
+                    <ProjectTitle p={p} />
                     <span className="project-desc">{p.desc}</span>
                   </span>
                 </span>
               )}
-              {p.photo || p.extra ? (
+              {p.photos || p.extra ? (
                 <span className="project-side">
-                  {p.photo ? <ProjectPhoto {...p.photo} /> : null}
+                  {p.photos ? <ProjectPhoto photos={p.photos} /> : null}
                   {p.extra ? (
                     <a className="project-detail project-detail--link" href={p.extra.href} target="_blank" rel="noreferrer">
                       {p.extra.label}
