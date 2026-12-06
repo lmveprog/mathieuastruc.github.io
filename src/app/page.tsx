@@ -136,10 +136,10 @@ function ProjectLogo({ src }: { src?: string }) {
 const projects: Project[] = [
   {
     title: "Husky",
-    logo: "/images/projects/husky.png",
-    desc: "The first dog-as-a-service: AI huskies hunt down copies of your product. Top 40 of 200 at the Arctic Express Hackathon, qualified for the train to Lapland.",
+    logo: "/images/projects/iterate.png",
+    desc: "AI huskies hunting down copies of your product. One of 14 finalists out of 1,500+ applicants at the Arctic Express Hackathon, hacking on a train from Helsinki to Lapland.",
     href: "https://www.husky-ai.xyz/",
-    extra: { label: "video", href: "https://youtu.be/4Mrkoun4QFA" },
+    extra: { label: "video", href: "https://youtu.be/aT3PCsBCKt8" },
     partners: [
       partner("Keenable", "keenable.png"),
       partner("CREEM", "creem.png"),
