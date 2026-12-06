@@ -13,7 +13,7 @@ export type Photo = {
 };
 
 // petit polaroid penché au bout d'une ligne de projet, la photo s'ouvre en grand au clic.
-// avec plusieurs photos ça fait une petite pile qui s'ouvre en éventail au survol,
+// avec plusieurs photos ça fait une petite pile (les deux premières) qui s'ouvre en éventail au survol,
 // et le clic les pose toutes côte à côte.
 // le dialog vit dans le body : sinon survoler la photo ouverte réveille la ligne en dessous
 export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
@@ -37,6 +37,7 @@ export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
         <button type="button" className="project-stack" onClick={open} aria-label={`open photos: ${label}`}>
           {/* la première photo passe devant : on dessine la pile de l'arrière vers l'avant */}
           {photos
+            .slice(0, 2)
             .map((p, i) => (
               <span
                 key={p.thumb}
@@ -66,6 +67,7 @@ export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
               ref={dialog}
               className={`photo-dialog${stack ? " photo-dialog--many" : ""}`}
               aria-label={label}
+              style={{ "--n": photos.length } as CSSProperties}
               onClick={() => dialog.current?.close()}
             >
               {photos.map((p) => (

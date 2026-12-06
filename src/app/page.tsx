@@ -167,21 +167,24 @@ const projects: Project[] = [
   },
   {
     title: "Civilization",
-    logo: "/images/projects/civ.svg",
-    desc: "France, then all of Europe, as a Civilization-style strategy map built from open data with Claude. 80k+ views on X, reposted by Andrej Karpathy and Julien Chaumond.",
-    href: "/europeciv/",
-    extra: { label: "france", href: "/franceciv/" },
+    logo: "/images/projects/civ-logo.png",
+    desc: "France, Europe, then the world as Civilization-style maps from open data. 325k+ views on X, reposted by Andrej Karpathy and Julien Chaumond, covered by Frandroid.",
+    href: "/civgame/",
+    extra: {
+      label: "article",
+      href: "https://www.frandroid.com/culture-tech/3342317_civilization-en-vrai-cest-fascinant-claude-a-transforme-la-france-en-carte-de-jeu-avec-des-donnees-publiques",
+    },
     reposts: [
       { name: "Andrej Karpathy", src: "/images/projects/reposts/karpathy.webp" },
       { name: "Julien Chaumond", src: "/images/projects/reposts/julien-chaumond.webp" },
     ],
     photos: [
       {
-        thumb: "/images/projects/civ-europe-thumb.webp",
-        full: "/images/projects/civ-europe.webp",
-        size: [1200, 691],
-        alt: "Hex map of Europe with city banners, in the style of a strategy game",
-        caption: "europe edition · eurostat & copernicus",
+        thumb: "/images/projects/civ-world-thumb.webp",
+        full: "/images/projects/civ-world.webp",
+        size: [1200, 630],
+        alt: "Worldstate, the playable world edition: a 3D globe of the real world of 2025",
+        caption: "world edition · playable, 199 countries",
         tilt: -2.5,
       },
       {
@@ -191,6 +194,13 @@ const projects: Project[] = [
         alt: "Hex map of mainland France with city banners, in the style of a strategy game",
         caption: "france edition · insee, ign, météo-france",
         tilt: 5,
+      },
+      {
+        thumb: "/images/projects/civ-europe-thumb.webp",
+        full: "/images/projects/civ-europe.webp",
+        size: [1200, 691],
+        alt: "Hex map of Europe with city banners, in the style of a strategy game",
+        caption: "europe edition · eurostat & copernicus",
       },
     ],
   },

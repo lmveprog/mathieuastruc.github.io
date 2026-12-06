@@ -697,8 +697,13 @@ a.project-row:hover .project-detail,
   transform: rotate(1.4deg);
   animation-delay: 70ms;
 }
+.photo-dialog--many figure:nth-child(3) {
+  transform: rotate(-1deg);
+  animation-delay: 140ms;
+}
+/* --n = nombre de photos : chacune prend sa part de la largeur */
 .photo-dialog--many img {
-  max-width: min(44vw, 34rem);
+  max-width: min(calc((90vw - (var(--n, 2) - 1) * 1.6rem) / var(--n, 2)), 34rem);
   max-height: 72vh;
 }
 @media (max-width: 760px) {
@@ -708,7 +713,7 @@ a.project-row:hover .project-detail,
   }
   .photo-dialog--many img {
     max-width: 86vw;
-    max-height: 38vh;
+    max-height: calc(76vh / var(--n, 2));
   }
 }
 
