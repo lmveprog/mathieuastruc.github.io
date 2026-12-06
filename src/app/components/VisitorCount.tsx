@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-// le compteur vit sur mon vps (service "guests") : un visiteur = un navigateur
-// par jour, sans cookie ni ip stockée. si le service ne répond pas, le bloc
-// n'apparaît tout simplement pas.
-const ENDPOINT = "https://lavalley.xyz/api/guests/mathieuastruc";
+// le compteur, en haut de la carte de profil : les visiteurs uniques du domaine selon Cloudflare, cumulés jour par
+// jour (servis par le service "guests" du vps). chaque chiffre dans sa case, comme un compteur. si le service ne
+// répond pas, le bloc n'apparaît tout simplement pas.
+const ENDPOINT = "https://matheusgen.eu/api/guests/mathieuastruc";
 
 export default function VisitorCount() {
   const [target, setTarget] = useState<number | null>(null);
@@ -48,10 +48,17 @@ export default function VisitorCount() {
 
   if (target === null) return null;
 
+  // autant de cases que de chiffres au total, pendant que le compte monte : la largeur ne bouge pas
+  const width = String(target).length;
+  const digits = String(shown).padStart(width, "0").split("");
   return (
-    <aside className="visitors" aria-label={`${target} visiteurs · visitors`}>
-      <span className="visitors-count">{shown.toLocaleString("fr-FR")}</span>
-      <span className="visitors-label">visiteurs · visitors</span>
+    <aside className="visitors" aria-label={`${target.toLocaleString("en-US")} visitors`}>
+      <span className="visitors-count" aria-hidden="true">
+        {digits.map((d, k) => (
+          <span key={k} className={`visitors-digit${k > 0 && (width - k) % 3 === 0 ? " visitors-digit--group" : ""}`}>{d}</span>
+        ))}
+      </span>
+      <span className="visitors-label">visitors</span>
     </aside>
   );
 }

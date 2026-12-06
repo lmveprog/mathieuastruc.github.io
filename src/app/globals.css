@@ -124,7 +124,7 @@ body::before {
   margin: 0 auto;
 }
 
-.page > :not(.row-hover-indicator):not(.ascii-bg):not(.visitors) {
+.page > :not(.row-hover-indicator):not(.ascii-bg) {
   position: relative;
   z-index: 1;
 }
@@ -1070,30 +1070,56 @@ button:focus-visible,
 .liquid-filter { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .liquid-text { display: inline-block; position: relative; }
 
-/* ── Compteur de visiteurs, coin bas gauche ── */
+/* ── Compteur de visiteurs : en bas de la page, sous le footer, sur tous les écrans ── */
+/* le compteur de visiteurs, en haut a droite de la carte de profil, a gauche du bouton de theme : un chiffre par case */
 .visitors {
-  position: fixed;
-  left: clamp(1rem, 2.4vw, 2rem);
-  bottom: calc(clamp(0.9rem, 2vw, 1.5rem) + env(safe-area-inset-bottom));
-  z-index: 5;
+  position: absolute;
+  top: 0.05rem;
+  right: 3.6rem;
+  z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
+  align-items: center;
+  gap: 0.5rem;
   font-family: "Mondwest", "Computer Modern", serif;
   color: var(--text-3);
-  line-height: 1.15;
-  pointer-events: none;
+  line-height: 1;
   animation: visitors-in 700ms var(--ease-smooth-out) both;
 }
 .visitors-count {
-  font-size: 1.35rem;
-  color: var(--text-2);
+  display: inline-flex;
+  gap: 2px;
+}
+.visitors-digit {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15em;
+  height: 1.6em;
+  font-size: 0.95rem;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--text-3) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-3) 26%, transparent);
+  border-radius: 4px;
+}
+.visitors-digit--group {
+  margin-left: 4px;
 }
 .visitors-label {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
+}
+/* aligne sur le bouton de theme de la carte (meme hauteur, juste a sa gauche) ; sur telephone, dans la bande du haut,
+   a gauche, la ou la carte laisse deja de la place au bouton */
+.profile-card .visitors {
+  top: calc(1.6rem + 1px);
+  right: calc(1.65rem + 46px + 0.8rem);
+}
+@media (max-width: 560px) {
+  .profile-card .visitors {
+    top: 0.85rem;
+    left: 1.25rem;
+    right: auto;
+  }
 }
 @keyframes visitors-in {
   from {
@@ -1103,20 +1129,6 @@ button:focus-visible,
   to {
     opacity: 1;
     transform: none;
-  }
-}
-/* sous 1000px la marge de gauche disparaît : le compteur passe sous le footer */
-@media (max-width: 1000px) {
-  .visitors {
-    position: static;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.4rem;
-    margin-top: 0.7rem;
-    animation: none;
-  }
-  .visitors-count {
-    font-size: 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
