@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 export type Photo = {
@@ -9,8 +9,34 @@ export type Photo = {
   size: [number, number];
   alt: string;
   caption: string;
+  // noms cités dans la légende -> lien (linkedin...), affichés cliquables dans la photo ouverte
+  links?: Record<string, string>;
   tilt?: number;
 };
+
+// la légende avec ses noms transformés en liens ; le clic sur un lien ne referme pas la photo
+function Caption({ p }: { p: Photo }) {
+  const names = Object.keys(p.links ?? {});
+  if (!names.length) return <>{p.caption}</>;
+  const parts: ReactNode[] = [];
+  let rest = p.caption;
+  while (rest) {
+    const hit = names
+      .map((n) => ({ n, i: rest.indexOf(n) }))
+      .filter((h) => h.i >= 0)
+      .sort((a, b) => a.i - b.i)[0];
+    if (!hit) break;
+    if (hit.i > 0) parts.push(rest.slice(0, hit.i));
+    parts.push(
+      <a key={hit.n} href={p.links![hit.n]} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+        {hit.n}
+      </a>,
+    );
+    rest = rest.slice(hit.i + hit.n.length);
+  }
+  if (rest) parts.push(rest);
+  return <>{parts}</>;
+}
 
 // petit polaroid penché au bout d'une ligne de projet, la photo s'ouvre en grand au clic.
 // avec plusieurs photos ça fait une petite pile (les deux premières) qui s'ouvre en éventail au survol,
@@ -23,7 +49,11 @@ export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
   useEffect(() => setMounted(true), []);
 
   const stack = photos.length > 1;
-  const open = () => dialog.current?.showModal();
+  // le focus va sur la photo ouverte, pas sur le premier lien de légende
+  const open = () => {
+    dialog.current?.showModal();
+    dialog.current?.focus();
+  };
   const label = photos.map((p) => p.caption).join(", ");
 
   const card = (p: Photo, i: number) => (
@@ -65,6 +95,7 @@ export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
         ? createPortal(
             <dialog
               ref={dialog}
+              tabIndex={-1}
               className={`photo-dialog${stack ? " photo-dialog--many" : ""}`}
               aria-label={label}
               style={{ "--n": photos.length } as CSSProperties}
@@ -74,7 +105,7 @@ export default function ProjectPhoto({ photos }: { photos: Photo[] }) {
                 <figure key={p.full}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.full} alt={p.alt} width={p.size[0]} height={p.size[1]} loading="lazy" decoding="async" />
-                  <figcaption>{p.caption}</figcaption>
+                  <figcaption><Caption p={p} /></figcaption>
                 </figure>
               ))}
             </dialog>,

@@ -21,7 +21,10 @@ export async function middleware(req: NextRequest) {
 }
 
 function matheus(req: NextRequest) {
-  const expected = process.env.MATHEUS_PW || "gen2026";
+  // pas de mot de passe de repli ici : le dépôt est public, une valeur en dur
+  // serait lisible par tout le monde. sans la variable, on ferme la porte.
+  const expected = process.env.MATHEUS_PW;
+  if (!expected) return new NextResponse("indisponible", { status: 503 });
   const auth = req.headers.get("authorization");
 
   if (auth) {

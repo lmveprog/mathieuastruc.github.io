@@ -136,7 +136,7 @@ la page est `/admin#matheus`. `ContentWorkspace.tsx` remplace la carte vide et r
 
 ### comptes
 
-instagram **@matheusgen_** (underscore confirmé), X **@matheusnpu**, tiktok / facebook / youtube **@matheusgen**. le lab identifie la page facebook par son id natif ; les liens de navigation utilisent les handles publics.
+instagram **@matheusgen_** (underscore confirmé), X **@mathieuas**, tiktok / facebook / youtube **@matheusgen**. le lab identifie la page facebook par son id natif ; les liens de navigation utilisent les handles publics.
 
 ### analytics simples
 

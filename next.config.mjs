@@ -56,7 +56,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://*.cdninstagram.com https://*.fbcdn.net https://i.ytimg.com https://*.tiktokcdn-eu.com",
               "font-src 'self'",
-              "connect-src 'self' https://lavalley.xyz",
+              "connect-src 'self' https://lavalley.xyz https://matheusgen.eu",
               "media-src 'self'",
               "frame-ancestors 'none'",
             ].join("; "),

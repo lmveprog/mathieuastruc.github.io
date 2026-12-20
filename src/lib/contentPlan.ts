@@ -1,6 +1,6 @@
 export const channels = [
   { key: 'instagram', name: 'instagram', handle: 'matheusgen_', url: 'https://www.instagram.com/matheusgen_/' },
-  { key: 'x', name: 'X', handle: 'matheusnpu', url: 'https://x.com/matheusnpu' },
+  { key: 'x', name: 'X', handle: 'mathieuas', url: 'https://x.com/mathieuas' },
   { key: 'tiktok', name: 'tiktok', handle: 'matheusgen', url: 'https://www.tiktok.com/@matheusgen' },
   { key: 'facebook', name: 'facebook', handle: 'matheusgen', url: 'https://www.facebook.com/matheusgen' },
   { key: 'youtube', name: 'youtube', handle: 'matheusgen', url: 'https://www.youtube.com/@matheusgen' },

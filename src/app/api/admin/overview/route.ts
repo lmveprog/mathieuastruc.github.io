@@ -21,7 +21,7 @@ export type Overview = {
   now: string;
   analytics?: import("@/lib/contentPlan").Analytics;
   weather?: { city: string; temp: number; feels: number; code: number; label: string; tmax: number; tmin: number; rain: number };
-  guests?: { visitors: number; today: number };
+  guests?: { visitors: number; today: number; sites?: Record<string, { visitors: number; today: number; days: Record<string, number> }>; cloudflare?: { total: number; first: string | null; updated: string; days: Record<string, number> } | null };
   audience?: { generated: number; total: number; platforms: Platform[] };
   contents?: { platform: string; title: string; url: string; views: number; moving: boolean }[];
   veille?: { hours: number; items: { platform: string; handle: string; title: string; url: string; views: number }[] };

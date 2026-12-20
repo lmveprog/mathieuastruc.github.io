@@ -233,30 +233,23 @@ a:hover {
   margin-bottom: 1.6rem;
 }
 
-/* photo de profil : carré arrondi qui reprend le rayon de la carte,
-   fin liseré clair + ombre douce pour la décoller du verre */
+/* photo de profil : même angle net que la carte, fin liseré + ombre douce */
 .portrait {
   flex: 0 0 auto;
   width: 7rem;
   height: 7rem;
-  border-radius: 22px;
+  border-radius: 3px;
   overflow: hidden;
   background: color-mix(in srgb, var(--text-3) 12%, transparent);
   box-shadow:
-    0 0 0 1px rgba(115, 108, 144, 0.22),
-    0 10px 28px rgba(39, 31, 57, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    0 0 0 1px var(--card-border),
+    0 6px 16px color-mix(in srgb, var(--card-shadow) 40%, transparent);
 }
 .portrait img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-:root[data-theme="dark"] .portrait {
-  box-shadow:
-    0 0 0 1px rgba(195, 183, 225, 0.22),
-    0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
 .identity-copy {
@@ -665,6 +658,24 @@ a.project-row:hover .project-detail,
   font-size: 1rem;
   color: var(--text-2);
   text-align: center;
+  /* une légende longue passe à la ligne au lieu d'élargir la carte */
+  max-width: 36ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+/* si la légende est plus large que la photo, la photo reste centrée dans sa carte */
+.photo-dialog figure img {
+  display: block;
+  margin-inline: auto;
+}
+.photo-dialog figcaption a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.photo-dialog figcaption a:hover {
+  color: var(--accent);
 }
 .photo-dialog::backdrop {
   background: rgba(249, 248, 245, 0.62);
@@ -906,20 +917,18 @@ footer time {
 }
 
 /* ── Profile card ── */
-/* cadre translucide autour du hero : le fond ascii passe derrière en flou,
-   un reflet violet suit la souris et la carte s'incline d'un degré */
+/* feuille posée sur le fond ascii : même papier que la page, filet fin,
+   angles nets ; une lueur discrète suit la souris et la carte s'incline d'un degré */
 .profile-card {
   --light-x: 72%;
   --light-y: 18%;
   padding: 1.75rem;
-  border: 1px solid rgba(115, 108, 144, 0.2);
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(247, 245, 252, 0.48));
-  -webkit-backdrop-filter: blur(20px) saturate(115%);
-  backdrop-filter: blur(20px) saturate(115%);
-  box-shadow:
-    0 12px 40px rgba(39, 31, 57, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--card-surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--card-shadow) 45%, transparent);
   transform: perspective(1100px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
   transition: transform 380ms var(--ease-smooth-out), border-color 300ms ease;
   isolation: isolate;
@@ -931,36 +940,25 @@ footer time {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(ellipse at var(--light-x) var(--light-y), rgba(158, 139, 224, 0.14), transparent 65%);
+  background: radial-gradient(ellipse at var(--light-x) var(--light-y), color-mix(in srgb, var(--ascii-ink) 7%, transparent), transparent 60%);
 }
-/* fine ligne de lumière qui glisse le long du bord haut */
+/* repères « + » aux quatre coins, dans l'encre du fond ascii */
 .profile-card::after {
+  --mark: color-mix(in srgb, var(--ascii-ink) 70%, transparent);
   content: "";
   position: absolute;
-  top: -1px;
-  left: 14%;
-  width: 30%;
-  height: 1px;
+  inset: -6px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(167, 143, 230, 0.8), transparent);
-  animation: profile-glimmer 9s ease-in-out infinite alternate;
-}
-@keyframes profile-glimmer {
-  from {
-    transform: translateX(0);
-    opacity: 0.35;
-  }
-  to {
-    transform: translateX(125%);
-    opacity: 0.8;
-  }
-}
-:root[data-theme="dark"] .profile-card {
-  border-color: rgba(195, 183, 225, 0.19);
-  background: linear-gradient(135deg, rgba(42, 39, 48, 0.7), rgba(26, 24, 30, 0.5));
-  box-shadow:
-    0 18px 55px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  background:
+    linear-gradient(var(--mark), var(--mark)) left 0 top 5px / 11px 1px,
+    linear-gradient(var(--mark), var(--mark)) left 5px top 0 / 1px 11px,
+    linear-gradient(var(--mark), var(--mark)) right 0 top 5px / 11px 1px,
+    linear-gradient(var(--mark), var(--mark)) right 5px top 0 / 1px 11px,
+    linear-gradient(var(--mark), var(--mark)) left 0 bottom 5px / 11px 1px,
+    linear-gradient(var(--mark), var(--mark)) left 5px bottom 0 / 1px 11px,
+    linear-gradient(var(--mark), var(--mark)) right 0 bottom 5px / 11px 1px,
+    linear-gradient(var(--mark), var(--mark)) right 5px bottom 0 / 1px 11px;
+  background-repeat: no-repeat;
 }
 .profile-card .theme-toggle {
   top: 1.6rem;
@@ -981,7 +979,6 @@ footer time {
 @media (max-width: 560px) {
   .profile-card {
     padding: 1.25rem;
-    border-radius: 16px;
   }
   .profile-card .theme-toggle {
     top: 0.85rem;
@@ -995,7 +992,6 @@ footer time {
   .profile-card .portrait {
     width: 4.8rem;
     height: 4.8rem;
-    border-radius: 14px;
   }
   .profile-card .social-links {
     gap: 0.8rem;
@@ -1036,9 +1032,6 @@ button:focus-visible,
     transform: none;
     transition: none;
   }
-  .profile-card::after {
-    animation: none;
-  }
 }
 
 /* Keep the true text's width and accessible name during ASCII transitions. */
@@ -1046,7 +1039,7 @@ button:focus-visible,
 .decrypt-label { opacity: 0; }
 .decrypt-display { position: absolute; inset: 0; overflow: clip; white-space: normal; }
 
-/* The photograph stays sharp while the glass catches the surrounding light. */
+/* The photograph lifts slightly when the card is hovered. */
 .profile-card .portrait {
   box-shadow: 0 4px 14px rgba(0,0,0,0.1), 0 0 0 1px var(--card-border);
   transition: transform 500ms var(--ease-smooth-out), box-shadow 500ms ease;
@@ -1054,7 +1047,7 @@ button:focus-visible,
 @media (hover: hover) and (pointer: fine) {
   .profile-card:hover .portrait {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.12), 0 0 0 1px rgba(158,139,224,0.28);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

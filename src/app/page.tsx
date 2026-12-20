@@ -148,11 +148,11 @@ const projects: Project[] = [
     ],
     photos: [
       {
-        thumb: "/images/projects/husky-stage-thumb.webp",
-        full: "/images/projects/husky-stage.webp",
-        size: [1600, 1066],
-        alt: "Our team pitching Husky on stage at the Arctic Express Hackathon",
-        caption: "pitching husky · arctic express hackathon 2026",
+        thumb: "/images/projects/husky-pitch-thumb.webp",
+        full: "/images/projects/husky-pitch.webp",
+        size: [1052, 1048],
+        alt: "Mathieu on stage with a microphone during the Ground Hack finalist pitches of the Arctic Express Hackathon",
+        caption: "ground hack finalist pitch · arctic express 2026",
         tilt: 3,
       },
       {
@@ -162,6 +162,18 @@ const projects: Project[] = [
         alt: "Mathieu building Husky on his laptop during the Arctic Express Hackathon in Finland",
         caption: "building husky · finland 2026",
         tilt: -6,
+      },
+      {
+        thumb: "/images/projects/husky-team-thumb.webp",
+        full: "/images/projects/husky-team.webp",
+        size: [1364, 1500],
+        alt: "Paul Barbaste, Enguerran Leclerc and Mathieu in front of the stage at the Arctic Express Hackathon",
+        caption: "participated w/ Paul Barbaste and Enguerran Leclerc · arctic express 2026",
+        links: {
+          "Paul Barbaste": "https://www.linkedin.com/in/paulbarbaste/",
+          "Enguerran Leclerc": "https://www.linkedin.com/in/enguerrand-leclerc-964aa6158/",
+        },
+        tilt: 4,
       },
     ],
   },
@@ -207,7 +219,7 @@ const projects: Project[] = [
   {
     title: "Didjey",
     logo: "/images/projects/deepmind.png",
-    desc: "Rhythm game for mobile and desktop, built around dopamine loops. Finalist at the {Tech: Europe} AI Gaming Hack, Google DeepMind x Voodoo.",
+    desc: "Finalist at the {Tech: Europe} AI Gaming Hack, Google DeepMind x Voodoo. Rhythm game for mobile and desktop, built around dopamine loops.",
     partners: [partner("Voodoo", "voodoo.png"), partner("Gradium", "gradium.png"), partner("Cognition", "cognition.png")],
     photos: [
       {
@@ -223,7 +235,7 @@ const projects: Project[] = [
   {
     title: "Impostral",
     logo: "/images/projects/mistral.png",
-    desc: "Mistral agents infiltrating a real-time social deduction game. 1st in our track, finalist at the Mistral AI Hackathon.",
+    desc: "1st in the creative track and 3rd overall in the finals of the Mistral AI Hackathon. Mistral agents infiltrating a real-time social deduction game.",
     href: "https://github.com/MistralGagnant/impostralv2",
     extra: { label: "demo", href: "https://youtu.be/wsBaHW688Lc" },
     photos: [

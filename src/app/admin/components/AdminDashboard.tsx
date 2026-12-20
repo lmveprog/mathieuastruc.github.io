@@ -13,6 +13,7 @@ import WeekTodos from "./cards/WeekTodos";
 import Mail from "./cards/Mail";
 import Agenda from "./cards/Agenda";
 import Money from "./cards/Money";
+import Traffic from "./cards/Traffic";
 
 // le tableau de bord a deux faces : "mathieu" (vie perso / pro) et
 // "matheus" (le compte content). meme accroche en haut (bonjour, date,
@@ -178,6 +179,7 @@ export default function AdminDashboard() {
           <Mail now={now} i={1} />
           <Agenda agenda={overview?.agenda} today={today} now={now} i={2} />
           <Money doc={docs.money} today={today} onChange={(d) => save("money", d)} i={3} />
+          <Traffic guests={overview?.guests} i={4} />
         </div>
       ) : (
         <div className="grid" key="matheus">

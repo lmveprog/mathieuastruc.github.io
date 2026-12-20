@@ -63,7 +63,7 @@ export type Lab = {
 };
 
 export const getLab = () => call<Lab>("lab");
-export const getGuests = () => call<{ visitors: number; today: number }>("guests");
+export const getGuests = () => call<{ visitors: number; today: number; sites?: Record<string, { visitors: number; today: number; days: Record<string, number> }>; cloudflare?: { total: number; first: string | null; updated: string; days: Record<string, number> } | null }>("guests");
 
 export const getAnalytics = () => call<{ data: import("./contentPlan").Analytics | null }>("doc/analytics").then((r) => r.data);
 

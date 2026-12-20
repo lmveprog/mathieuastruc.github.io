@@ -1999,3 +1999,68 @@
 .script-writer button:disabled { opacity:.5; cursor:default; }
 .script-error { color:var(--text); border-left:3px solid #b5783d; padding:.7rem 1rem; }
 @media(max-width:640px){.script-brief-options{grid-template-columns:1fr}.content-nav{overflow-x:auto}.content-nav button{white-space:nowrap;padding-inline:.7rem}.script-writer .studio-list-heading{align-items:flex-start;flex-direction:column}}
+
+/* ── affluence (cards/Traffic.tsx) ── */
+.traffic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.traffic-name {
+  color: var(--text-2, var(--text));
+  text-decoration: none;
+}
+.traffic-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.traffic-site .big {
+  margin: 0.45rem 0 0.1rem;
+}
+.traffic-sub {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+}
+.traffic-bars {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+.traffic-bars rect {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+.traffic-figures {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0.6rem 0 0;
+}
+.traffic-figures dt {
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+.traffic-figures dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 960px) {
+  .traffic {
+    grid-template-columns: 1fr;
+  }
+}
+
+.traffic-cf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.4rem;
+  align-items: end;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(115, 108, 144, 0.18);
+}
+@media (max-width: 960px) {
+  .traffic-cf {
+    grid-template-columns: 1fr;
+  }
+}
