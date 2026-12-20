@@ -254,9 +254,9 @@ const projects: Project[] = [
     platforms: true,
   },
   {
-    title: "Reachy, NAO & Pepper",
+    title: "Humanoid robotics research",
     logo: "/images/projects/humanoid.png",
-    desc: "Robot-robot and human-robot interaction for the robotics lab at NTNU: gesture recognition and an embedded LLM, so the robots talk to people and to each other.",
+    desc: "Robot-robot and human-robot interaction with Reachy, NAO and Pepper at the NTNU robotics lab: gesture recognition and an embedded LLM, so the robots talk to people and to each other.",
     photos: [
       {
         thumb: "/images/projects/nao-thumb.webp",
