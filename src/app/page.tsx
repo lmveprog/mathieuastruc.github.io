@@ -11,8 +11,8 @@ import ThemeToggle from "./components/ThemeToggle";
 
 const experience = [
   { role: "Forward Deployed Engineer", org: "H Company", logo: "/images/career/fav-hcompany.png", period: "2026-now" },
-  { role: "Applied AI Engineer - Master Thesis", org: "Airbus", logo: "/images/career/fav-airbus.png", period: "2026" },
-  { role: "Research Engineer Intern", org: "NTNU, Norway", logo: "/images/career/fav-ntnu.png", period: "2025" },
+  { role: "Applied AI - Master Thesis", org: "Airbus", logo: "/images/career/fav-airbus.png", period: "2026" },
+  { role: "Research Intern", org: "NTNU, Norway", logo: "/images/career/fav-ntnu.png", period: "2025" },
   { role: "Machine Learning Engineer", org: "Comat Specific", logo: "/images/career/fav-comat.png", period: "2025" },
   { role: "Data Scientist Intern", org: "Banque de France", logo: "/images/career/banque-de-france.svg", period: "2024" },
 ];
@@ -139,7 +139,6 @@ const projects: Project[] = [
     logo: "/images/projects/iterate.png",
     desc: "One of 14 finalist teams out of 1,500+ applicants, hacking on a train from Helsinki to Lapland. We built Husky.",
     href: "https://www.husky-ai.xyz/",
-    extra: { label: "video", href: "https://youtu.be/aT3PCsBCKt8" },
     partners: [
       partner("Keenable", "keenable.png"),
       partner("CREEM", "creem.png"),
@@ -237,7 +236,6 @@ const projects: Project[] = [
     logo: "/images/projects/mistral.png",
     desc: "1st in the creative track and 3rd overall in the finals of the Mistral AI Hackathon. Mistral agents infiltrating a real-time social deduction game.",
     href: "https://github.com/MistralGagnant/impostralv2",
-    extra: { label: "demo", href: "https://youtu.be/wsBaHW688Lc" },
     photos: [
       {
         thumb: "/images/projects/impostral-win-thumb.webp",
@@ -252,15 +250,13 @@ const projects: Project[] = [
   {
     title: "AI content creation",
     logo: "/images/projects/matheus.png",
-    desc: "Breaking down AI concepts and news for 45k+ followers.",
+    desc: "Breaking down AI concepts and news for 50k+ followers.",
     platforms: true,
   },
   {
-    title: "Humanoid robot interaction stack",
+    title: "Reachy, NAO & Pepper",
     logo: "/images/projects/humanoid.png",
-    desc: "Gesture recognition and an embedded LLM running on a humanoid robot at NTNU.",
-    href: "https://youtu.be/QZ8oGMaRq6M",
-    extra: { label: "video", href: "https://youtu.be/QZ8oGMaRq6M" },
+    desc: "Robot-robot and human-robot interaction for the robotics lab at NTNU: gesture recognition and an embedded LLM, so the robots talk to people and to each other.",
     photos: [
       {
         thumb: "/images/projects/nao-thumb.webp",
